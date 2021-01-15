@@ -209,7 +209,6 @@ After we run all cells in the notebook, the results are displayed at the end of 
 
 > List any IBM Developer resources that are closely related to this pattern, such as other patterns, blog posts, tutorials, etc..
 
-* [Bias mitigation of AI models](https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360) 
 * [Make AI models explainable](https://github.com/IBM/unveiling-machine-fraud-prediction-decision-with-ai-explainability-360)
 * [AI 360 toolkit explained](https://github.com/IBM/ai-360-toolkit-explained)
 
