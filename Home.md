@@ -214,7 +214,4 @@ After we run all cells in the notebook, the results are displayed at the end of 
 
 # Related links
 
-> Provide any non-IBM Developer resources that you need to link to that are NOT components or services
-
-* [title](url): description
-* [title](url): description
+* [Fraud Detection Code Pattern](https://developer.ibm.com/patterns/fraud-prediction-using-autoai/): This code pattern discusses building a system for creating predictions that can be used in different scenarios. It focuses on predicting fraudulent transactions, which can reduce monetary loss and risk mitigation. But, you can use the same approach for predicting customer churn, demand and supply forecast, and more.
