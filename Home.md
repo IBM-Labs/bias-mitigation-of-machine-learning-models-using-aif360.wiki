@@ -4,15 +4,12 @@
 
 # Short title
 
-> Provide a suggested short title with a maximum of 10 words. The short title must start with a task- or goal-oriented verb; for example, "Build" "Create" "Detect" "Analyze" "Implement" "Write". You can include technologies (e.g. "blockchain"), but no product names.
+Bias-mitigation-of-machine-learning-models-using-aif360
 
-Build a chatbot
 
 # Long title
 
-> Expand on the short title, focusing on open source or generic tools and programs. Include IBM product names only if that product is required in the pattern and cannot be substituted.
-
-Build an AI powered chatbot with Watson Assistant
+Build a predictive model by eliminating the bias to churn out unbiased results.
 
 # Author
 
@@ -26,7 +23,7 @@ Build an AI powered chatbot with Watson Assistant
 
 ### Github repo
 
-> "Get the code": Provide the link to GitHub repo for the code.
+> "Get the code": https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360
 
 * GitHub URL
 
@@ -34,76 +31,187 @@ Build an AI powered chatbot with Watson Assistant
 
 > "View the demo": Provide the link to YouTube video of a recorded demo of the pattern. This is STRONGLY recommended. If you have other videos of demos or running apps, describe them here and add the URL below.
 
-* Video URL
-* Demo URL
+* Video URL - NA
+* Demo URL -- NA
 
 # Summary
 
-> Expand on the long-title and provide context; This summary of the pattern will help the audience decide whether they should keep reading. The summary will be used to create the meta-description and excerpt, so be concise (2-3 sentences) and use keywords throughout.
-
-> *Write 2-3 short sentences.*
+How do we remove bias from the machine learning models and ensure that the predictions are fair? What are the three stages in which the bias mitigation solution can be applied? This code pattern answers these questions and more to help developers, data scientists, stakeholders take informed decision by consuming the results of predictive models.
 
 # Technologies
 
-> Provide the broad categories of technology used or demonstrated in your pattern. IBM Developer uses a standard list of essential and trending technologies identified by OMs, editors, and stakeholders. The first technology that you list will be considered the primary technology.
-
-> To view all components see [https://developer.ibm.com/technologies/](https://developer.ibm.com/technologies/).
-
-* Technology1
-* Technology2
+* [Artificial Intelligence](https://developer.ibm.com/technologies/artificial-intelligence/)
+* [Machine Learning](https://developer.ibm.com/technologies/machine-learning/)
+* [Deep Learning](https://developer.ibm.com/technologies/deep-learning/)
+* [Data Science](https://developer.ibm.com/technologies/data-science/)
 
 # Description
 
-> Tell the story of your code pattern: describe the problem and who might encounter it; why is your pattern the right way to overcome the challenge? Highlight interesting code features and wherever possible, describe real-world situations where a developer will benefit from using the pattern. DO NOT include detailed technical steps, instructions, and commands; they will be provided in the readme file for your code.
+Fairness in data, and machine learning algorithms is critical to building safe and responsible AI systems from the ground up by design. Both technical and business AI stakeholders are in constant pursuit of fairness to ensure they meaningfully address problems like AI bias. While accuracy is one metric for evaluating the accuracy of a machine learning model, fairness gives us a way to understand the practical implications of deploying the model in a real-world situation. 
 
-> *Write 3-4 paragraphs.*
+Fairness is the process of understanding bias introduced by your data, and ensuring your model provides equitable predictions across all demographic groups. Rather than thinking of fairness as a separate initiative, it’s important to apply fairness analysis throughout your entire ML process, making sure to continuously reevaluate your models from the perspective of fairness and inclusion. This is especially important when AI is deployed in critical business processes, like credit application reviews and fraud detection, that affect a wide range of end users. 
+
+## How does the fairness algorithm work?
+
+The bias mitigation algorithm can be applied in three different stages of model building. These stages are `pre-processing, in-processing & post-processing.` The below diagram demonstrates how it works. 
+
+![](https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360/blob/main/images/aif-360-flow.png)
+
+Machine learning models are increasingly used to inform high-stakes decisions about people. Although machine learning, by its very nature, is always a form of statistical discrimination, the discrimination becomes objectionable when it places certain privileged groups at systematic advantage and certain unprivileged groups at systematic disadvantage. Bias in training data, due to either prejudice in labels or under-/over-sampling, yields models with unwanted bias.
+
+The `AIF360 Python package` contains nine different algorithms, developed by the broader algorithmic fairness research community, to mitigate that unwanted bias. They can all be called in a standard way, very similar to scikit-learn’s fit/predict paradigm. In this way, we hope that the package is not only a way to bring all of us researchers together, but also a way to translate our collective research results to data scientists, data engineers, and developers deploying solutions in a variety of industries. You can learn more about AIF 360 [here](http://aif360.mybluemix.net/).
 
 # Flow
 
-> Provide a draft architecture diagram followed by the flow steps; the architecture diagram needs to show a complete set of people, components, and technologies covered by your pattern; add numbers to the diagram that correspond with the written flow steps. The flow steps provide the  details of what happens at each stage, and the tasks performed by each component or technology; these are not steps to reproduce the code, but a description of the architecture of the code.
+![](https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360/blob/main/images/architecture.png)
 
-> Upload a draft architecture diagram to this issue. Remember to include numbers in the diagram to represent the flow steps that you provide below the diagram. A graphic designer will use your draft to create the production-ready image.
-
-1. Flow step 1
-2. Flow step 2
-3. Flow step 3
+1. Log in to Watson Studio powered by spark, initiate Cloud Object Storage, and  create a project.
+2. Upload the .csv data file to Object Storage.
+3. Load the Data File in Watson Studio Notebook.
+4. Install `aif 360` Toolkit in the Watson Studio Notebook.
+5. Analyze the results after applying the bias mitigation algorithm during pre-processing, in-processing & post-processing stages.
 
 # Instructions
 
-> Provide the high-level technical steps that a developer will complete in the pattern (the details for these steps will appear in the readme file). For example, if the developer needs to install and configure a program, step one might be "Download the code from GitHub" and step 2 might be "Configure the code on your local drive." You would provide the full technical details on how to configure the code in the readme file.
+Steps using AIF 360 on Watson Studio
 
-> Find the detailed steps for this pattern in the [readme file](<URL for the README.md file in your GitHub repo>). The steps will show you how to:
 
-1. Step 1
-2. Step 2
-3. Step 3
-4. Step 4
+1. [Create an account with IBM Cloud](#1-create-an-account-with-ibm-cloud)
+1. [Create a new Watson Studio project](#2-create-a-new-watson-studio-project)
+1. [Add Data](#3-add-data)
+1. [Create the notebook](#4-create-the-notebook)
+1. [Insert the data as dataframe](#5-insert-the-data-as-dataframe)
+1. [Run the notebook](#6-run-the-notebook)
+1. [Analyze the results](#7-analyze-the-results)
+
+## 1. Create an account with IBM Cloud
+
+Sign up for IBM [**Cloud**](https://console.bluemix.net/). By clicking on create a free account you will get 30 days trial account.
+
+## 2. Create a new Watson Studio project
+
+Sign up for IBM's [Watson Studio](http://dataplatform.ibm.com/). 
+
+Click on New Project and select per below.
+
+![](https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360/blob/main/images/create_prj.png)
+
+Define the project by giving a Name and hit 'Create'.
+
+![](https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360/blob/main/images/def-prj.png)
+
+## 3. Add Data
+
+[Clone this repo](https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360)
+Navigate to [data/assets](https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360/tree/main/data/assets) and save the file by name `fraud_data.csv` on the disk. The zip file `Pipeline_LabelEncoder-0.1.zip` also needs to be saved onto the disk. 
+
+Click on Assets and select Browse and add the csv file from your file system. Repeat the step and add the zip file as an asset. 
+
+![](https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360/blob/main/images/add_asset.png)
+
+## 4. Create the notebook
+
+* Open [IBM Watson Studio](https://dataplatform.ibm.com).
+* Go to the project and click on Add 
+* Click on `Create notebook` to create a notebook.
+* Select the `From URL` tab.
+* Enter a name for the notebook.
+* Optionally, enter a description for the notebook.
+* Enter this Notebook URL for Pre-processing  : https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360/blob/main/notebooks/Pre-processing.ipynb
+* Enter this Notebook URL for In-processing   : https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360/blob/main/notebooks/In-processing.ipynb
+* Enter this Notebook URL for Post-processing : https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360/blob/main/notebooks/Post-processing.ipynb
+* Select the runtime (2 vCPU and 8 GB RAM.)
+* Click the `Create` button.
+
+After the notebooks are imported, click on `Not Trusted` and select the option as Yes to trust the source of the notebooks.
+
+![](https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360/blob/main/images/not_trusted.png)
+
+`This notebook has been created to demonstrate the steps for building the model using Watson Studio platform for fraud prediction usecase. For other usecases, the notebook has to be modified to read the new dataset and the same steps can be executed.`
+
+## 5. Insert the data as dataframe
+
+Click on 0010 icon at the top right side which will bring up the data assets tab.
+
+![](https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360/blob/main/images/add.png)
+
+Click on Insert to code dropdown and select the option Insert Pandas Dataframe.
+
+![](https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360/blob/main/images/insert_dataframe.png)
+
+## 6. Run the notebook
+
+When a notebook is executed, what is actually happening is that each code cell in
+the notebook is executed, in order, from top to bottom.
+
+Each code cell is selectable and is preceded by a tag in the left margin. The tag
+format is `In [x]:`. Depending on the state of the notebook, the `x` can be:
+
+* A blank, this indicates that the cell has never been executed.
+* A number, this number represents the relative order this code step was executed.
+* A `*`, this indicates that the cell is currently executing.
+
+There are several ways to execute the code cells in your notebook:
+
+* One cell at a time.
+  * Select the cell, and then press the `Play` button in the toolbar.
+* Batch mode, in sequential order.
+  * From the `Cell` menu bar, there are several options available. For example, you
+    can `Run All` cells in your notebook, or you can `Run All Below`, that will
+    start executing from the first cell under the currently selected cell, and then
+    continue executing all cells that follow.
+
+## 7. Analyze the results
+
+After we run all cells in the notebook, the results are displayed at the end of each notebook per below.
+
+### Pre-processing results
+
+`Before pre-processing`
+
+![](https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360/blob/main/images/before-pre-proc.png)
+
+**`We can observe that, privileged group had 37% more chance of getting a favorable outcome because of the bias in the dataset.`**
+
+`After pre-processing`
+![](https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360/blob/main/images/after-pre-proc.png)
+
+**`We can observe that, after applying bias mitigation algorithm, there is no unfair advantage between priviledged & unpriviledged groups.`**
+
+### In-processing results
+
+![](https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360/blob/main/images/in-proc.png)
+
+**`We can observe that, after applying bias mitigation algorithm during training, the equal opportunity difference has reduced from 17% to just 3%. The Average odds difference has reduced from 22% to 13% thereby making the model unbiased to a good extent. There's reduction in the numbers before and after de-biasing the dataset metrics.`**
+
+### Post-processing results
+
+![](https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360/blob/main/images/post-proc.png)
+
+**`We can observe that, after applying bias mitigation algorithm on predicted labels, there's a change in balanced accuracy and equal opportunity difference indicating the fairness of the results.`**
+
 
 # Components and services
 
-> List all components and services that play a prominent role in your pattern. Components are IBM products, any open source project, or solutions that are NOT IBM Cloud Services. Services are services available in the IBM Cloud (public) Catalog.
+* [IBM Watson Studio](https://www.ibm.com/cloud/watson-studio): Analyze data using RStudio, Jupyter, and Python in a configured, collaborative environment that includes IBM value-adds, such as managed Spark.
 
-> To view all components see [http://developer.ibm.com/components](http://developer.ibm.com/components).
+* [IBM AI Fairness 360 toolkit](https://www.ibm.com/blogs/research/2018/09/ai-fairness-360/): AI Fairness 360 (AIF360), a comprehensive open-source toolkit of metrics to check for unwanted bias in datasets and machine learning models, and state-of-the-art algorithms to mitigate such bias. 
 
-> To view services, see [https://console.bluemix.net/catalog/](https://console.bluemix.net/catalog/)
-
-* Component1
-* Component2
-* Service 1
-* Service 2
+* [IBM Cloud Object Storage](https://console.bluemix.net/catalog/services/cloud-object-storage): An IBM Cloud service that provides an unstructured cloud data store to build and deliver cost effective apps and services with high reliability and fast speed to market. This code pattern uses Cloud Object Storage.
 
 # Runtimes
 
 > Indicate languages or environments your pattern code requires, if applicable. (java, javascript/node, .net, swift, go, php, python, ruby, etc.)
 
-* Runtime1
+* Python
 
 # Related IBM Developer content
 
 > List any IBM Developer resources that are closely related to this pattern, such as other patterns, blog posts, tutorials, etc..
 
-* [title](url): description
-* [title](url): description
+* [Bias mitigation of AI models](https://github.com/IBM/bias-mitigation-of-machine-learning-models-using-aif360) 
+* [Make AI models explainable](https://github.com/IBM/unveiling-machine-fraud-prediction-decision-with-ai-explainability-360)
+* [AI 360 toolkit explained](https://github.com/IBM/ai-360-toolkit-explained)
 
 # Related links
 
